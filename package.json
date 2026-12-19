@@ -1,0 +1,30 @@
+{
+  "name": "cloudwise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CloudWise – Smart Cloud Service & Cost Advisor (ABES Engineering College Cloud Computing Hackathon, Roll #724 · VAR-24)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.0",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
+  },
+  "overrides": {
+    "react-is": "$react"
+  }
+}
