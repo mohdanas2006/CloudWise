@@ -142,3 +142,11 @@ npm run dev
 
 - Auto-scaling simulation models policy mathematics deterministically; it does **not** provision real cloud VMs.
 - All scenario persistence strictly requires a live PostgreSQL database via `DATABASE_URL`.
+
+## 9. Additional Engineering Documentation
+
+- [Architecture overview](docs/architecture.md)
+- [Cost model and assumptions](docs/cost-model.md)
+- [Verification and deployment checklist](docs/verification-and-deployment.md)
+
+GitHub Actions runs the test suite and production build on pushes and pull requests to `main`.
