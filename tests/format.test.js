@@ -38,3 +38,9 @@ describe('cn', () => {
     assert.equal(cn('card', false, null, 'active', undefined), 'card active');
   });
 });
+
+describe('formatCurrency custom options', () => {
+  it('supports an explicit currency symbol and locale selection', () => {
+    assert.equal(formatCurrency(12500, '$', 'USD'), '$12,500');
+  });
+});
