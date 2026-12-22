@@ -50,3 +50,9 @@ describe('formatNumber precision fallbacks', () => {
     assert.equal(formatNumber(12.345, 'invalid'), '12.3');
   });
 });
+
+describe('class name helper', () => {
+  it('returns an empty string when no class names are supplied', () => {
+    assert.equal(cn(), '');
+  });
+});
