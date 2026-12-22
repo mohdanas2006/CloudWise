@@ -1,0 +1,3 @@
+# Alert Response Runbook
+
+When an alert fires, capture the timestamp, route, deployment revision, and request identifier. Check application health, recent deployment changes, server errors, and database availability. Confirm whether estimates or saved scenarios are affected. Communicate impact, apply the smallest safe mitigation, and record the resolution. Never include credentials or private workload data in incident notes.
