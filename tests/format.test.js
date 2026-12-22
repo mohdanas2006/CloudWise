@@ -63,3 +63,9 @@ describe('currency formatting edge cases', () => {
     assert.equal(formatCurrency(-1250), '-₹1,250');
   });
 });
+
+describe('formatNumber integer precision', () => {
+  it('does not add decimal places when the input is a whole number', () => {
+    assert.equal(formatNumber(2500, 4), '2,500');
+  });
+});
