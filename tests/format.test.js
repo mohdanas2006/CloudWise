@@ -1,0 +1,40 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { formatCurrency, formatNumber, cn } from '../lib/format.js';
+
+describe('formatCurrency', () => {
+  it('formats whole INR values without decimal places', () => {
+    assert.equal(formatCurrency(12500), '₹12,500');
+  });
+
+  it('formats fractional values to at most two decimal places', () => {
+    assert.equal(formatCurrency(1250.5), '₹1,250.50');
+  });
+
+  it('returns a safe zero value for non-finite input', () => {
+    assert.equal(formatCurrency(Number.NaN), '₹0');
+    assert.equal(formatCurrency(Number.POSITIVE_INFINITY), '₹0');
+  });
+});
+
+describe('formatNumber', () => {
+  it('formats numbers using Indian digit grouping', () => {
+    assert.equal(formatNumber(1234567), '12,34,567');
+  });
+
+  it('clamps requested decimal precision to a safe range', () => {
+    assert.equal(formatNumber(1.23456789, 99), '1.234568');
+    assert.equal(formatNumber(1.234, -2), '1');
+  });
+
+  it('returns zero for invalid values', () => {
+    assert.equal(formatNumber('not-a-number'), '0');
+  });
+});
+
+describe('cn', () => {
+  it('joins non-empty class names and ignores falsey values', () => {
+    assert.equal(cn('card', false, null, 'active', undefined), 'card active');
+  });
+});
