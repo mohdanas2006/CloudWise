@@ -56,3 +56,10 @@ describe('class name helper', () => {
     assert.equal(cn(), '');
   });
 });
+
+describe('currency formatting edge cases', () => {
+  it('formats zero and negative values consistently', () => {
+    assert.equal(formatCurrency(0), '₹0');
+    assert.equal(formatCurrency(-1250), '-₹1,250');
+  });
+});
