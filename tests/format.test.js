@@ -44,3 +44,9 @@ describe('formatCurrency custom options', () => {
     assert.equal(formatCurrency(12500, '$', 'USD'), '$12,500');
   });
 });
+
+describe('formatNumber precision fallbacks', () => {
+  it('uses default precision when the precision argument is not numeric', () => {
+    assert.equal(formatNumber(12.345, 'invalid'), '12.3');
+  });
+});
